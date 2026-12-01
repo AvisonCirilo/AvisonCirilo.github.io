@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Avison Luran Silva Cirilo — estudante de Engenharia de Computação na UFPA, com experiência em infraestrutura de TI, redes, suporte técnico e desenvolvimento.">
+  <meta name="theme-color" content="#070B14">
+  <title>Avison Cirilo | Engenharia de Computação & Tecnologia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Optimizer - Canonical -->
+  <!-- Optimizer - Custom Meta -->
+  <!-- Optimizer - Open Graph -->
+  <!-- Optimizer - Header Javascripts -->
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070B14;
+      --surface: #101A2B;
+      --surface-2: #142238;
+      --text: #E8F1FF;
+      --muted: #9AABC3;
+      --cyan: #22D3EE;
+      --blue: #8B9BFF;
+      --line: rgba(180, 205, 235, .13);
+      --container: min(1160px, calc(100% - 48px));
+      --section-space: clamp(76px, 10vw, 128px);
+      --heading: "Space Grotesk", sans-serif;
+      --body: "IBM Plex Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 8%, rgba(34,211,238,.10), transparent 32rem),
+        radial-gradient(ellipse at 8% 42%, rgba(139,155,255,.07), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .16;
+      background-image: linear-gradient(rgba(125,160,200,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(125,160,200,.12) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, black, transparent 75%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: var(--container); margin: 0 auto; }
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 1000;
+      background: var(--cyan); color: #06111b; padding: 10px 14px; border-radius: 8px; font-weight: 700;
+    }
+    .skip-link:focus { top: 12px; }
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7,11,20,.82);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    .header-inner {
+      min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      font-family: var(--heading); font-weight: 700; letter-spacing: -.04em; font-size: 1.08rem;
+    }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px;
+      color: #06111b; background: var(--cyan); font-size: .86rem; letter-spacing: -.06em;
+      box-shadow: 0 0 24px rgba(34,211,238,.22);
+    }
+    .brand span:last-child { color: var(--muted); font-weight: 500; }
+    .site-nav { display: flex; align-items: center; gap: clamp(14px, 2.3vw, 28px); }
+    .site-nav a {
+      color: var(--muted); font-size: .88rem; transition: color .2s ease;
+    }
+    .site-nav a:hover, .site-nav a:focus-visible { color: var(--cyan); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-toggle, .menu-toggle {
+      border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.035);
+      border-radius: 10px; min-width: 44px; min-height: 42px; padding: 0 12px; cursor: pointer;
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+    }
+    .lang-toggle { color: var(--cyan); font-family: var(--heading); font-size: .8rem; font-weight: 700; }
+    .lang-toggle:hover, .menu-toggle:hover { border-color: rgba(34,211,238,.55); background: rgba(34,211,238,.08); }
+    .menu-toggle { display: none; align-items: center; justify-content: center; }
+    .menu-toggle svg { width: 20px; height: 20px; }
+    .hero { min-height: min(790px, calc(100vh - 76px)); display: flex; align-items: center; padding: 84px 0 96px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(330px, .92fr); align-items: center; gap: clamp(40px, 7vw, 90px); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; color: var(--cyan);
+      font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--cyan); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--heading); }
+    h1 {
+      max-width: 760px; margin: 22px 0 22px; font-size: clamp(2.8rem, 5.8vw, 5.55rem);
+      line-height: .99; letter-spacing: -.065em; font-weight: 600;
+    }
+    .gradient-text { color: var(--cyan); }
+    .hero-lead { max-width: 650px; color: #B7C6DA; font-size: clamp(1.02rem, 1.5vw, 1.2rem); line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 50px; padding: 0 19px; border-radius: 11px; border: 1px solid transparent;
+      font-size: .9rem; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--cyan); color: #06111b; box-shadow: 0 8px 28px rgba(34,211,238,.17); }
+    .button-primary:hover { box-shadow: 0 12px 34px rgba(34,211,238,.27); }
+    .button-secondary { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.035); }
+    .button-secondary:hover { border-color: rgba(34,211,238,.5); background: rgba(34,211,238,.06); }
+    .button svg { width: 17px; height: 17px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; color: var(--muted); font-size: .85rem; }
+    .meta-item { display: inline-flex; align-items: center; gap: 8px; }
+    .meta-item svg { width: 15px; height: 15px; color: var(--cyan); }
+    .terminal-wrap { position: relative; isolation: isolate; }
+    .terminal-wrap::before {
+      content: ""; position: absolute; z-index: -1; inset: 13% -9% -8% 13%;
+      border: 1px solid rgba(34,211,238,.18); border-radius: 28px;
+      background: linear-gradient(145deg, rgba(34,211,238,.07), transparent 55%);
+      transform: rotate(4deg);
+    }
+    .terminal {
+      position: relative; overflow: hidden; border: 1px solid rgba(157,187,225,.2);
+      border-radius: 20px; background: linear-gradient(155deg, rgba(20,34,56,.97), rgba(10,17,29,.98));
+      box-shadow: 0 30px 90px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    .terminal-top { height: 48px; display: flex; align-items: center; gap: 7px; padding: 0 17px; border-bottom: 1px solid var(--line); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #50627B; }
+    .dot:first-child { background: #FB7185; } .dot:nth-child(2) { background: #FBBF24; } .dot:nth-child(3) { background: #34D399; }
+    .terminal-name { margin-left: auto; color: #71849F; font: 500 .72rem var(--body); }
+    .terminal-body { padding: 25px 25px 27px; }
+    .code-line { display: flex; gap: 15px; margin: 7px 0; font: 500 clamp(.72rem, 1vw, .85rem)/1.75 "IBM Plex Mono", monospace; }
+    .line-no { color: #52657F; user-select: none; }
+    .code-key { color: #8B9BFF; } .code-string { color: #9FE7C3; } .code-cyan { color: var(--cyan); } .code-comment { color: #72849B; }
+    .terminal-divider { height: 1px; background: var(--line); margin: 22px 0; }
+    .terminal-caption { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .75rem; }
+    .status { display: inline-flex; align-items: center; gap: 7px; color: #9FE7C3; }
+    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #34D399; box-shadow: 0 0 12px rgba(52,211,153,.6); }
+    .terminal-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tag {
+      border: 1px solid rgba(34,211,238,.2); background: rgba(34,211,238,.055); color: #B9EAF1;
+      border-radius: 7px; padding: 5px 9px; font-size: .72rem; font-weight: 600;
+    }
+    .section { padding: var(--section-space) 0; position: relative; }
+    .section-alt { background: linear-gradient(180deg, rgba(16,26,43,.7), rgba(16,26,43,.42)); border-top: 1px solid rgba(180,205,235,.06); border-bottom: 1px solid rgba(180,205,235,.06); }
+    .section-heading { max-width: 760px; margin-bottom: 44px; }
+    .section-kicker { color: var(--cyan); font: 700 .75rem var(--heading); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 13px; }
+    h2 { font-size: clamp(2.05rem, 4vw, 3.4rem); line-height: 1.08; letter-spacing: -.055em; margin-bottom: 16px; }
+    .section-intro { color: var(--muted); max-width: 680px; font-size: 1.02rem; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(32px, 7vw, 90px); align-items: start; }
+    .about-copy p { color: #B7C6DA; font-size: 1.04rem; }
+    .about-copy p + p { margin-top: 18px; }
+    .about-note {
+      padding: 25px; border-radius: 16px; border: 1px solid var(--line);
+      background: rgba(16,26,43,.72);
+    }
+    .about-note h3 { font-size: 1.05rem; margin-bottom: 18px; }
+    .note-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: .88rem; }
+    .note-row span:first-child { color: var(--muted); }
+    .note-row span:last-child { text-align: right; font-weight: 600; }
+    .timeline { position: relative; margin-left: 7px; }
+    .timeline::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 10px; width: 1px; background: linear-gradient(var(--cyan), rgba(139,155,255,.14)); }
+    .timeline-item { position: relative; padding: 0 0 34px 38px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-marker { position: absolute; left: 0; top: 7px; width: 17px; height: 17px; border-radius: 50%; border: 4px solid var(--bg); background: var(--cyan); box-shadow: 0 0 0 1px rgba(34,211,238,.45), 0 0 18px rgba(34,211,238,.24); }
+    .timeline-card { border: 1px solid var(--line); border-radius: 16px; padding: 23px 25px; background: rgba(16,26,43,.62); transition: border-color .2s ease, transform .2s ease; }
+    .timeline-card:hover { transform: translateX(4px); border-color: rgba(34,211,238,.35); }
+    .timeline-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 9px; }
+    .timeline-card h3 { font-size: 1.17rem; margin-bottom: 4px; }
+    .timeline-company { color: var(--cyan); font-size: .88rem; font-weight: 600; }
+    .timeline-date { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+    .timeline-card p { color: #AABBD0; margin: 12px 0 0; font-size: .92rem; }
+    .timeline-card ul { margin: 13px 0 0; padding-left: 19px; color: #AABBD0; font-size: .9rem; }
+    .timeline-card li { padding: 3px 0; }
+    .focus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .focus-card {
+      min-height: 230px; padding: 26px; border: 1px solid var(--line); border-radius: 17px;
+      background: linear-gradient(145deg, rgba(20,34,56,.78), rgba(11,19,32,.82));
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .focus-card:hover { transform: translateY(-5px); border-color: rgba(34,211,238,.36); box-shadow: 0 18px 38px rgba(0,0,0,.18); }
+    .focus-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: var(--cyan); background: rgba(34,211,238,.09); border: 1px solid rgba(34,211,238,.18); margin-bottom: 20px; }
+    .focus-icon svg { width: 21px; height: 21px; }
+    .focus-card h3 { font-size: 1.22rem; margin-bottom: 9px; }
+    .focus-card p { color: var(--muted); font-size: .91rem; margin-bottom: 18px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-list span { border: 1px solid var(--line); color: #C3D2E5; border-radius: 6px; padding: 4px 8px; font-size: .72rem; }
+    .learning-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .learning-card { border: 1px solid var(--line); border-radius: 17px; background: rgba(16,26,43,.72); padding: 26px; }
+    .learning-card h3 { font-size: 1.14rem; margin-bottom: 16px; }
+    .credential { display: grid; grid-template-columns: 1fr auto; gap: 18px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .credential strong { display: block; font-size: .9rem; font-weight: 600; }
+    .credential small { color: var(--muted); display: block; margin-top: 3px; font-size: .78rem; }
+    .credential-date { color: var(--muted); font-size: .76rem; text-align: right; white-space: nowrap; }
+    .score-pill { color: var(--cyan); border: 1px solid rgba(34,211,238,.24); background: rgba(34,211,238,.07); border-radius: 8px; padding: 5px 9px; font: 700 .78rem var(--heading); height: fit-content; }
+    .contact-panel {
+      position: relative; overflow: hidden; padding: clamp(28px, 5vw, 55px); border: 1px solid rgba(34,211,238,.25);
+      border-radius: 22px; background: radial-gradient(circle at 90% 5%, rgba(34,211,238,.14), transparent 28rem), linear-gradient(135deg, #12233A, #0B1422 70%);
+    }
+    .contact-panel::after { content: "</>"; position: absolute; right: 3%; bottom: -40px; color: rgba(34,211,238,.06); font: 700 clamp(7rem, 18vw, 15rem)/1 var(--heading); letter-spacing: -.1em; pointer-events: none; }
+    .contact-panel h2 { max-width: 700px; }
+    .contact-panel p { color: #B5C6DB; max-width: 600px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; position: relative; z-index: 1; }
+    .contact-actions .button-secondary { background: rgba(7,11,20,.45); }
+    .site-footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .8rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-mark { color: var(--cyan); font-family: var(--heading); font-weight: 700; }
+    .reveal { opacity: 1; transform: none; }
+    .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .site-nav { gap: 14px; }
+      .site-nav a { font-size: .8rem; }
+      .hero-grid { grid-template-columns: 1fr .88fr; gap: 34px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-note { max-width: 560px; }
+    }
+    @media (max-width: 720px) {
+      :root { --container: min(100% - 36px, 560px); }
+      .header-inner { min-height: 68px; }
+      .menu-toggle { display: inline-flex; }
+      .site-nav {
+        display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px;
+        flex-direction: column; align-items: stretch; gap: 0; background: rgba(7,11,20,.98);
+        border-bottom: 1px solid var(--line);
+      }
+      .site-nav.is-open { display: flex; }
+      .site-nav a { padding: 13px 4px; font-size: .95rem; border-bottom: 1px solid rgba(180,205,235,.08); }
+      .hero { min-height: auto; padding: 72px 0 80px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      h1 { font-size: clamp(2.65rem, 12vw, 4.2rem); }
+      .terminal-wrap { max-width: 520px; width: 100%; margin: 0 auto; }
+      .focus-grid, .learning-grid { grid-template-columns: 1fr; }
+      .timeline-top { flex-direction: column; gap: 5px; }
+      .timeline-date { white-space: normal; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 420px) {
+      :root { --container: calc(100% - 28px); }
+      .brand { font-size: .96rem; }
+      .brand-mark { width: 33px; height: 33px; }
+      .lang-toggle, .menu-toggle { min-height: 40px; }
+      .terminal-body { padding: 19px 16px 22px; }
+      .code-line { gap: 10px; font-size: .69rem; }
+      .timeline-card, .focus-card, .learning-card { padding: 20px; }
+      .credential { grid-template-columns: 1fr; gap: 5px; }
+      .credential-date { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Avison Cirilo — início">
+        <span class="brand-mark">AC</span>
+        <span>AVISON <span>CIRILO</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#about" data-i18n="navAbout">Sobre</a>
+        <a href="#experience" data-i18n="navExperience">Experiência</a>
+        <a href="#focus" data-i18n="navFocus">Conhecimentos</a>
+        <a href="#learning" data-i18n="navLearning">Formação</a>
+        <a href="#contact" data-i18n="navContact">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <button class="lang-toggle" id="langToggle" type="button" data-target="en" aria-label="Switch to English">EN</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow" data-i18n="heroEyebrow">Engenharia de Computação · UFPA · Belém, Brasil</div>
+          <h1><span data-i18n="heroTitleStart">Tecnologia que conecta</span> <span class="gradient-text" data-i18n="heroTitleAccent">infraestrutura, software e inovação.</span></h1>
+          <p class="hero-lead" data-i18n="heroLead">Sou Avison Luran Silva Cirilo, estudante de Engenharia de Computação na UFPA e Especialista em TI na Dimagem. Tenho experiência em suporte técnico, infraestrutura de TI, redes, administração de ambientes Windows e Linux/Linux Server, além de conhecimentos em desenvolvimento de software e Healthcare IT.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#experience"><span data-i18n="heroCtaPrimary">Conheça minha trajetória</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="button button-secondary" href="#contact" data-i18n="heroCtaSecondary">Entre em contato</a>
+          </div>
+          <div class="hero-meta">
+            <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="location">Belém, Pará, Brasil</span></span>
+            <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span data-i18n="degree">Engenharia de Computação · UFPA</span></span>
+          </div>
+        </div>
+
+        <div class="terminal-wrap reveal">
+          <div class="terminal">
+            <div class="terminal-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-name">avison.profile.ts</span></div>
+            <div class="terminal-body" aria-label="Resumo técnico">
+              <div class="code-line"><span class="line-no">01</span><span><span class="code-key">const</span> <span class="code-cyan">profile</span> = {</span></div>
+              <div class="code-line"><span class="line-no">02</span><span>&nbsp;&nbsp;name: <span class="code-string">"Avison Cirilo"</span>,</span></div>
+              <div class="code-line"><span class="line-no">03</span><span>&nbsp;&nbsp;field: <span class="code-string">"Computer Engineering"</span>,</span></div>
+              <div class="code-line"><span class="line-no">04</span><span>&nbsp;&nbsp;university: <span class="code-string">"UFPA"</span>,</span></div>
+              <div class="code-line"><span class="line-no">05</span><span>&nbsp;&nbsp;location: <span class="code-string">"Belém, Brazil"</span>,</span></div>
+              <div class="code-line"><span class="line-no">06</span><span>&nbsp;&nbsp;focus: [</span></div>
+              <div class="code-line"><span class="line-no">07</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"IT Infrastructure"</span>,</span></div>
+              <div class="code-line"><span class="line-no">08</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"Software Development"</span>,</span></div>
+              <div class="code-line"><span class="line-no">09</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"Healthcare IT"</span>,</span></div>
+              <div class="code-line"><span class="line-no">10</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"Computational Intelligence"</span></span></div>
+              <div class="code-line"><span class="line-no">11</span><span>&nbsp;&nbsp;]</span></div>
+              <div class="code-line"><span class="line-no">12</span><span>};</span></div>
+              <div class="terminal-divider"></div>
+              <div class="terminal-caption"><span class="status" data-i18n="profileStatus">Perfil profissional em evolução</span><span>v1.0.0</span></div>
+              <div class="terminal-tags">
+                <span class="tag">Windows / Linux</span><span class="tag">Networks</span><span class="tag">Java</span><span class="tag">Flutter</span><span class="tag">PACS / DICOM</span><span class="tag">AI fundamentals</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-kicker" data-i18n="aboutKicker">01 / Sobre mim</div>
+          <h2 data-i18n="aboutTitle">Uma base técnica construída na prática e ampliada pelo aprendizado contínuo.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p data-i18n="aboutP1">Sou estudante de Engenharia de Computação na Universidade Federal do Pará (UFPA) e atuo como Especialista em TI na Dimagem. Minha experiência reúne infraestrutura de TI, suporte técnico, redes de computadores, manutenção de hardware e software e administração de ambientes Windows e Linux/Linux Server. Também trabalho com diagnóstico e resolução de problemas, suporte a usuários, configuração de equipamentos e servidores, rotinas de backup e documentação técnica.</p>
+            <p data-i18n="aboutP2">Também tenho experiência em desenvolvimento de software utilizando Java e Flutter, além de conhecimentos em banco de dados PostgreSQL. Na área de Tecnologia da Informação em Saúde (HIT), concluí o curso PACS Administrator pelo Philips Learning Center, com formação em PACS, DICOM, HL7, administração e configuração de sistemas e troubleshooting.</p>
+            <p data-i18n="aboutP3">Tenho inglês avançado, facilidade de aprendizado e adaptação, além de experiência em liderança e trabalho com equipes multiculturais. Minha atuação como voluntário de ensino fortaleceu minha comunicação e colaboração. Busco ampliar minha atuação nas áreas de infraestrutura, redes, desenvolvimento de software e Healthcare IT.</p>
+          </div>
+          <aside class="about-note reveal">
+            <h3 data-i18n="snapshotTitle">Resumo profissional</h3>
+            <div class="note-row"><span data-i18n="snapshotStudy">Formação</span><span data-i18n="snapshotStudyValue">Engenharia de Computação</span></div>
+            <div class="note-row"><span data-i18n="snapshotUniversity">Instituição</span><span>UFPA</span></div>
+            <div class="note-row"><span data-i18n="snapshotBase">Base técnica</span><span data-i18n="snapshotBaseValue">Infraestrutura & software</span></div>
+            <div class="note-row"><span data-i18n="snapshotHealth">Área complementar</span><span>Healthcare IT</span></div>
+            <div class="note-row"><span data-i18n="snapshotLanguage">Inglês</span><span data-i18n="snapshotLanguageValue">Avançado · C1/C2 avaliado</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-kicker" data-i18n="experienceKicker">02 / Experiência</div>
+          <h2 data-i18n="experienceTitle">Experiência profissional e atuação colaborativa.</h2>
+          <p class="section-intro" data-i18n="experienceIntro">Uma trajetória que combina suporte e infraestrutura de TI com organização de equipes, ensino e colaboração comunitária.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <span class="timeline-marker"></span>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <div><h3 data-i18n="dimagemRole">Especialista em TI</h3><div class="timeline-company">Dimagem · Belém, PA</div></div>
+                <div class="timeline-date" data-i18n="dimagemDate">Abril de 2026 — atual</div>
+              </div>
+              <p data-i18n="dimagemDesc">Atuo em suporte técnico e manutenção de computadores, realizando instalação, configuração e manutenção de hardware e software. Faço diagnóstico e resolução de problemas técnicos, presto suporte aos usuários e apoio às demandas de infraestrutura de TI, contribuindo para a eficiência e o bom funcionamento dos equipamentos.</p>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <span class="timeline-marker"></span>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <div><h3 data-i18n="volunteerRole">Voluntário de Ensino</h3><div class="timeline-company" data-i18n="volunteerOrg">A Igreja de Jesus Cristo dos Santos dos Últimos Dias · Juiz de Fora, MG</div></div>
+                <div class="timeline-date" data-i18n="volunteerDate">Janeiro de 2024 — janeiro de 2026</div>
+              </div>
+              <ul>
+                <li data-i18n="volunteerPoint1">Gerenciamento de equipes brasileiras e estrangeiras, contribuindo para a organização do trabalho e otimização do rendimento.</li>
+                <li data-i18n="volunteerPoint2">Apoio ao planejamento de cursos profissionalizantes e de novos idiomas.</li>
+                <li data-i18n="volunteerPoint3">Colaboração em eventos comunitários voltados à inclusão e à solidariedade.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <span class="timeline-marker"></span>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <div><h3 data-i18n="seaRole">Estagiário de TI — Infraestrutura</h3><div class="timeline-company">Sea Telecom · Castanhal, PA</div></div>
+                <div class="timeline-date" data-i18n="seaDate">Dezembro de 2022 — dezembro de 2023</div>
+              </div>
+              <ul>
+                <li data-i18n="seaPoint1">Instalação, configuração e manutenção preventiva e corretiva de hardware e software, com diagnóstico de falhas.</li>
+                <li data-i18n="seaPoint2">Suporte e resolução de problemas em Windows, Linux e Linux Server.</li>
+                <li data-i18n="seaPoint3">Apoio à manutenção e ao monitoramento da infraestrutura e dos sistemas de segurança de rede.</li>
+                <li data-i18n="seaPoint4">Gestão de servidores internos, execução de rotinas de backup e atendimento a usuários.</li>
+                <li data-i18n="seaPoint5">Atualização de documentação técnica e apoio à otimização de processos de TI.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="focus">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-kicker" data-i18n="focusKicker">03 / Conhecimentos</div>
+          <h2 data-i18n="focusTitle">Áreas de conhecimento.</h2>
+          <p class="section-intro" data-i18n="focusIntro">Tecnologias e disciplinas presentes na minha experiência profissional, formação complementar e estudos atuais.</p>
+        </div>
+        <div class="focus-grid">
+          <article class="focus-card reveal">
+            <div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h4M7 11h7"/></svg></div>
+            <h3 data-i18n="infraTitle">Infraestrutura & Redes</h3>
+            <p data-i18n="infraDesc">Suporte técnico, manutenção, configuração de equipamentos, administração de sistemas e apoio à infraestrutura de rede.</p>
+            <div class="skill-list"><span>Windows</span><span>Linux</span><span>Linux Server</span><span>Hardware</span><span>Redes</span><span>Servidores</span><span>Backups</span><span>Troubleshooting</span><span>IT Operations</span><span>IT Management</span></div>
+          </article>
+          <article class="focus-card reveal">
+            <div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg></div>
+            <h3 data-i18n="devTitle">Desenvolvimento de Software</h3>
+            <p data-i18n="devDesc">Tenho conhecimentos em Java e PostgreSQL e estou estudando desenvolvimento de aplicações com Flutter e Dart, fundamentos de desenvolvimento web com HTML e CSS, linguagem C e Python aplicado à Inteligência Computacional.</p>
+            <div class="skill-list"><span>Java</span><span data-i18n="skillFlutter">Flutter · em estudo</span><span data-i18n="skillDart">Dart · em estudo</span><span>PostgreSQL</span><span data-i18n="skillHTML">HTML · em estudo</span><span data-i18n="skillCSS">CSS · em estudo</span><span data-i18n="skillC">C · em estudo</span><span data-i18n="skillPython">Python · em estudo</span></div>
+          </article>
+          <article class="focus-card reveal">
+            <div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 12h5M8 15h7"/><path d="M7 2v3M17 2v3"/></svg></div>
+            <h3 data-i18n="healthTitle">Healthcare IT</h3>
+            <p data-i18n="healthDesc">Formação PACS Administrator e contato com tecnologias e padrões utilizados em ambientes de saúde.</p>
+            <div class="skill-list"><span>HIT</span><span>PACS</span><span>DICOM</span><span>HL7</span><span>System Configuration</span><span>Troubleshooting</span></div>
+          </article>
+          <article class="focus-card reveal">
+            <div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><circle cx="5" cy="6" r="1.5"/><circle cx="19" cy="6" r="1.5"/><circle cx="5" cy="18" r="1.5"/><circle cx="19" cy="18" r="1.5"/><path d="m6.4 7.1 4 3.5m7.2-3.5-4 3.5m-7.2 6.3 4-3.5m7.2 3.5-4-3.5"/></svg></div>
+            <h3 data-i18n="aiTitle">Inteligência Computacional & IA</h3>
+            <p data-i18n="aiDesc">Estudos em fundamentos de inteligência computacional e redes neurais artificiais aplicados à IA.</p>
+            <div class="skill-list"><span>Perceptron</span><span>Weights & Bias</span><span>ReLU</span><span>Sigmoid</span><span>Tanh</span><span>Neural Networks</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="learning">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-kicker" data-i18n="learningKicker">04 / Formação & certificações</div>
+          <h2 data-i18n="learningTitle">Formação acadêmica e aprendizado contínuo.</h2>
+        </div>
+        <div class="learning-grid">
+          <article class="learning-card reveal">
+            <h3 data-i18n="educationTitle">Formação acadêmica</h3>
+            <div class="credential">
+              <div><strong data-i18n="ufpaTitle">Bacharelado em Engenharia de Computação</strong><small>Universidade Federal do Pará (UFPA)</small></div>
+              <div class="credential-date" data-i18n="ufpaDate">Agosto de 2022 — Agosto de 2029<br>Em andamento</div>
+            </div>
+            <div class="credential">
+              <div><strong data-i18n="ciscoTitle">Redes de Sistemas e Telecomunicações</strong><small>Cisco Networking Academy</small></div>
+              <div class="credential-date">Jan. 2023</div>
+            </div>
+          </article>
+          <article class="learning-card reveal">
+            <h3 data-i18n="certTitle">Cursos & avaliações</h3>
+            <div class="credential">
+              <div><strong>PACS Administrator</strong><small>Philips Learning Center</small></div>
+              <div class="score-pill" data-i18n="completed">Concluído</div>
+            </div>
+            <div class="credential">
+              <div><strong data-i18n="englishTitle">English Speaking Assessment</strong><small data-i18n="englishDesc">TrueNorth by Rosetta Stone / Emmersion · Dezembro de 2025</small></div>
+              <div class="score-pill">9.2 · C1–C2</div>
+            </div>
+            <div class="credential">
+              <div><strong data-i18n="languageTitle">Idiomas</strong><small data-i18n="languageDesc">Português nativo · Inglês avançado</small></div>
+              <div class="credential-date">PT / EN</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="section-kicker" data-i18n="contactKicker">05 / Contato</div>
+          <h2 data-i18n="contactTitle">Vamos conversar sobre tecnologia e oportunidades de colaboração?</h2>
+          <p data-i18n="contactDesc">Se quiser conhecer melhor minha trajetória, trocar ideias ou conversar sobre projetos e oportunidades na área de tecnologia, entre em contato.</p>
+          <div class="contact-actions">
+            <a class="button button-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=avison.ac.cirilo@gmail.com" target="_blank" rel="noopener noreferrer"><span data-i18n="emailButton">Enviar e-mail</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></a>
+            <a class="button button-secondary" href="https://www.linkedin.com/in/avison-luran-silva-cirilo-97753424a" target="_blank" rel="noopener noreferrer"><span data-i18n="linkedinButton">Conectar no LinkedIn</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.5H7v11H3.4v-11Zm5.8 0h3.4V11h.1c.5-.9 1.6-1.9 3.3-1.9 3.5 0 4.1 2.3 4.1 5.2v6.2h-3.6V15c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.6H9.2v-11Z"/></svg></a>
+            <a class="button button-secondary" href="https://wa.me/5591991021704" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp"><span data-i18n="whatsappButton">WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z"/><path d="M9 8.5c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.1-.2.3 0 .5.3.5.8 1 1.3 1.3.2.1.4.1.5 0l.5-.6c.1-.2.3-.2.5-.1l1.3.6c.2.1.3.2.3.4v.4c0 .3-.2.6-.5.7-.4.2-1.1.3-2.1-.1-1.2-.5-2.2-1.4-2.9-2.5-.5-.8-.7-1.6-.5-2.2Z"/></svg></a>
+            <a class="button button-secondary" href="https://github.com/AvisonCirilo" target="_blank" rel="noopener noreferrer"><span data-i18n="githubButton">Ver GitHub</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.51 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.28-2.61 5.22-5.1 5.5.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><span class="footer-mark">AVISON CIRILO</span> · <span data-i18n="footerRole">Engenharia de Computação & Tecnologia</span></span>
+      <span>© <span id="year">2026</span> Avison Luran Silva Cirilo. <span data-i18n="footerRights">Todos os direitos reservados.</span></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var copy = {
+        pt: {
+          pageTitle: "Avison Cirilo | Engenharia de Computação & Tecnologia",
+          metaDescription: "Portfólio de Avison Luran Silva Cirilo — estudante de Engenharia de Computação na UFPA, com experiência em infraestrutura de TI, redes, suporte técnico e desenvolvimento.",
+          skip: "Pular para o conteúdo",
+          navAbout: "Sobre", navExperience: "Experiência", navFocus: "Conhecimentos", navLearning: "Formação", navContact: "Contato",
+          heroEyebrow: "Engenharia de Computação · UFPA · Belém, Brasil",
+          heroTitleStart: "Tecnologia que conecta", heroTitleAccent: "infraestrutura, software e inovação.",
+          heroLead: "Sou Avison Luran Silva Cirilo, estudante de Engenharia de Computação na UFPA e Especialista em TI na Dimagem. Tenho experiência em suporte técnico, infraestrutura de TI, redes, administração de ambientes Windows e Linux/Linux Server, além de conhecimentos em desenvolvimento de software e Healthcare IT.",
+          heroCtaPrimary: "Conheça minha trajetória", heroCtaSecondary: "Entre em contato",
+          location: "Belém, Pará, Brasil", degree: "Engenharia de Computação · UFPA",
+          profileStatus: "Perfil profissional em evolução",
+          aboutKicker: "01 / Sobre mim",
+          aboutTitle: "Uma base técnica construída na prática e ampliada pelo aprendizado contínuo.",
+          aboutP1: "Sou estudante de Engenharia de Computação na Universidade Federal do Pará (UFPA) e atuo como Especialista em TI na Dimagem. Minha experiência reúne infraestrutura de TI, suporte técnico, redes de computadores, manutenção de hardware e software e administração de ambientes Windows e Linux/Linux Server. Também trabalho com diagnóstico e resolução de problemas, suporte a usuários, configuração de equipamentos e servidores, rotinas de backup e documentação técnica.",
+          aboutP2: "Também tenho experiência em desenvolvimento de software utilizando Java e Flutter, além de conhecimentos em banco de dados PostgreSQL. Na área de Tecnologia da Informação em Saúde (HIT), concluí o curso PACS Administrator pelo Philips Learning Center, com formação em PACS, DICOM, HL7, administração e configuração de sistemas e troubleshooting.",
+          aboutP3: "Tenho inglês avançado, facilidade de aprendizado e adaptação, além de experiência em liderança e trabalho com equipes multiculturais. Minha atuação como voluntário de ensino fortaleceu minha comunicação e colaboração. Busco ampliar minha atuação nas áreas de infraestrutura, redes, desenvolvimento de software e Healthcare IT.",
+          snapshotTitle: "Resumo profissional", snapshotStudy: "Formação", snapshotStudyValue: "Engenharia de Computação",
+          snapshotUniversity: "Instituição", snapshotBase: "Base técnica", snapshotBaseValue: "Infraestrutura & software",
+          snapshotHealth: "Área complementar", snapshotLanguage: "Inglês", snapshotLanguageValue: "Avançado · avaliação C1/C2 (2025)",
+          experienceKicker: "02 / Experiência", experienceTitle: "Experiência profissional e atuação colaborativa.",
+          experienceIntro: "Uma trajetória que combina suporte e infraestrutura de TI com organização de equipes, ensino e colaboração comunitária.",
+          dimagemRole: "Especialista em TI", dimagemDate: "Abril de 2026 — atual",
+          dimagemDesc: "Atuo em suporte técnico e manutenção de computadores, realizando instalação, configuração e manutenção de hardware e software. Faço diagnóstico e resolução de problemas técnicos, presto suporte aos usuários e apoio às demandas de infraestrutura de TI, contribuindo para a eficiência e o bom funcionamento dos equipamentos.",
+          volunteerRole: "Voluntário de Ensino", volunteerOrg: "A Igreja de Jesus Cristo dos Santos dos Últimos Dias · Juiz de Fora, MG",
+          volunteerDate: "Janeiro de 2024 — janeiro de 2026",
+          volunteerPoint1: "Gerenciamento de equipes brasileiras e estrangeiras, contribuindo para a organização do trabalho e otimização do rendimento.",
+          volunteerPoint2: "Apoio ao planejamento de cursos profissionalizantes e de novos idiomas.",
+          volunteerPoint3: "Colaboração em eventos comunitários voltados à inclusão e à solidariedade.",
+          seaRole: "Estagiário de TI — Infraestrutura", seaDate: "Dezembro de 2022 — dezembro de 2023",
+          seaPoint1: "Instalação, configuração e manutenção preventiva e corretiva de hardware e software, com diagnóstico de falhas.",
+          seaPoint2: "Suporte e resolução de problemas em Windows, Linux e Linux Server.",
+          seaPoint3: "Apoio à manutenção e ao monitoramento da infraestrutura e dos sistemas de segurança de rede.",
+          seaPoint4: "Gestão de servidores internos, execução de rotinas de backup e atendimento a usuários.",
+          seaPoint5: "Atualização de documentação técnica e apoio à otimização de processos de TI.",
+          focusKicker: "03 / Conhecimentos", focusTitle: "Áreas de conhecimento.",
+          focusIntro: "Tecnologias e disciplinas presentes na minha experiência profissional, formação complementar e estudos atuais.",
+          infraTitle: "Infraestrutura & Redes", infraDesc: "Suporte técnico, manutenção, configuração de equipamentos, administração de sistemas e apoio à infraestrutura de rede.",
+          devTitle: "Desenvolvimento de Software", devDesc: "Tenho conhecimentos em Java e PostgreSQL e estou estudando desenvolvimento de aplicações com Flutter e Dart, fundamentos de desenvolvimento web com HTML e CSS, linguagem C e Python aplicado à Inteligência Computacional.", skillFlutter: "Flutter · em estudo", skillDart: "Dart · em estudo", skillHTML: "HTML · em estudo", skillCSS: "CSS · em estudo", skillC: "C · em estudo", skillPython: "Python · em estudo",
+          healthTitle: "Healthcare IT", healthDesc: "Formação PACS Administrator e contato com tecnologias e padrões utilizados em ambientes de saúde.",
+          aiTitle: "Inteligência Computacional & IA", aiDesc: "Estudos em fundamentos de inteligência computacional e redes neurais artificiais aplicados à IA.",
+          learningKicker: "04 / Formação & certificações", learningTitle: "Formação acadêmica e aprendizado contínuo.",
+          educationTitle: "Formação acadêmica", ufpaTitle: "Bacharelado em Engenharia de Computação",
+          ufpaDate: "Agosto de 2022 — Agosto de 2029<br>Em andamento", ciscoTitle: "Redes de Sistemas e Telecomunicações",
+          certTitle: "Cursos & avaliações", completed: "Concluído",
+          englishTitle: "English Speaking Assessment", englishDesc: "TrueNorth by Rosetta Stone / Emmersion · Dezembro de 2025",
+          languageTitle: "Idiomas", languageDesc: "Português nativo · Inglês (Professional Working)",
+          contactKicker: "05 / Contato", contactTitle: "Vamos conversar sobre tecnologia e oportunidades de colaboração?",
+          contactDesc: "Se quiser conhecer melhor minha trajetória, trocar ideias ou conversar sobre projetos e oportunidades na área de tecnologia, entre em contato.",
+          emailButton: "Enviar e-mail", linkedinButton: "Conectar no LinkedIn", whatsappButton: "WhatsApp", githubButton: "Ver GitHub",
+          footerRole: "Engenharia de Computação & Tecnologia", footerRights: "Todos os direitos reservados."
+        },
+        en: {
+          pageTitle: "Avison Cirilo | Computer Engineering & Technology",
+          metaDescription: "Portfolio of Avison Luran Silva Cirilo — Computer Engineering student at UFPA with experience in IT infrastructure, networking, technical support and software development.",
+          skip: "Skip to content",
+          navAbout: "About", navExperience: "Experience", navFocus: "Skills", navLearning: "Education", navContact: "Contact",
+          heroEyebrow: "Computer Engineering · UFPA · Belém, Brazil",
+          heroTitleStart: "Technology connecting", heroTitleAccent: "infrastructure, software and innovation.",
+          heroLead: "I'm Avison Luran Silva Cirilo, a Computer Engineering student at UFPA and an IT Specialist at Dimagem. My background includes technical support, IT infrastructure, networking, Windows and Linux/Linux Server environments, as well as software development and Healthcare IT.",
+          heroCtaPrimary: "Explore my background", heroCtaSecondary: "Get in touch",
+          location: "Belém, Pará, Brazil", degree: "Computer Engineering · UFPA",
+          profileStatus: "Professional profile in progress",
+          aboutKicker: "01 / About me",
+          aboutTitle: "A technical foundation built through hands-on experience and continuous learning.",
+          aboutP1: "I am a Computer Engineering student at the Federal University of Pará (UFPA) and work as an IT Specialist at Dimagem. My background includes IT infrastructure, technical support, computer networks, hardware and software maintenance, and administration of Windows and Linux/Linux Server environments. I also handle troubleshooting, user support, equipment and server configuration, backup routines and technical documentation.",
+          aboutP2: "I also have experience in software development using Java and Flutter, along with knowledge of PostgreSQL databases. In Healthcare Information Technology (HIT), I completed the PACS Administrator course at Philips Learning Center, covering PACS, DICOM, HL7, system administration and configuration, and troubleshooting.",
+          aboutP3: "I have advanced English proficiency, learn and adapt quickly, and have experience in leadership and working with multicultural teams. My teaching volunteer experience further strengthened my communication and collaboration skills. I aim to continue developing in IT infrastructure, networking, software development and Healthcare IT.",
+          snapshotTitle: "Professional snapshot", snapshotStudy: "Education", snapshotStudyValue: "Computer Engineering",
+          snapshotUniversity: "Institution", snapshotBase: "Technical foundation", snapshotBaseValue: "Infrastructure & software",
+          snapshotHealth: "Additional field", snapshotLanguage: "English", snapshotLanguageValue: "Advanced · C1/C2 assessment (2025)",
+          experienceKicker: "02 / Experience", experienceTitle: "Professional experience and collaborative work.",
+          experienceIntro: "A background combining IT support and infrastructure with team coordination, teaching and community collaboration.",
+          dimagemRole: "IT Specialist", dimagemDate: "April 2026 — Present",
+          dimagemDesc: "I provide technical support and computer maintenance, including hardware and software installation, configuration and maintenance. I diagnose and resolve technical issues, support users and assist with IT infrastructure needs, helping maintain equipment efficiency and reliable operation.",
+          volunteerRole: "Teaching Volunteer", volunteerOrg: "The Church of Jesus Christ of Latter-day Saints · Juiz de Fora, Brazil",
+          volunteerDate: "January 2024 — January 2026",
+          volunteerPoint1: "Managed Brazilian and international teams, contributing to work organization and improved performance.",
+          volunteerPoint2: "Supported the planning of professional training and language courses.",
+          volunteerPoint3: "Collaborated on community events focused on inclusion and solidarity.",
+          seaRole: "IT Infrastructure Intern", seaDate: "December 2022 — December 2023",
+          seaPoint1: "Installed, configured and performed preventive and corrective maintenance on hardware and software, including fault diagnosis.",
+          seaPoint2: "Provided support and troubleshooting for Windows, Linux and Linux Server environments.",
+          seaPoint3: "Supported the maintenance and monitoring of infrastructure and network security systems.",
+          seaPoint4: "Managed internal servers, performed backup routines and provided user support.",
+          seaPoint5: "Updated technical documentation and supported IT process optimization.",
+          focusKicker: "03 / Skills", focusTitle: "Areas of knowledge.",
+          focusIntro: "Technologies and subjects represented in my professional experience, additional training and current studies.",
+          infraTitle: "IT Infrastructure & Networking", infraDesc: "Technical support, maintenance, equipment configuration, systems administration and network infrastructure support.",
+          devTitle: "Software Development", devDesc: "I have knowledge of Java and PostgreSQL and am currently studying application development with Flutter and Dart, web development fundamentals with HTML and CSS, the C programming language, and Python applied to Computational Intelligence.", skillFlutter: "Flutter · learning", skillDart: "Dart · learning", skillHTML: "HTML · learning", skillCSS: "CSS · learning", skillC: "C · learning", skillPython: "Python · learning",
+          healthTitle: "Healthcare IT", healthDesc: "PACS Administrator training and exposure to technologies and standards used in healthcare environments.",
+          aiTitle: "Computational Intelligence & AI", aiDesc: "Studies in computational intelligence fundamentals and artificial neural networks applied to AI.",
+          learningKicker: "04 / Education & credentials", learningTitle: "Academic background and continuous learning.",
+          educationTitle: "Education", ufpaTitle: "B.Sc. in Computer Engineering",
+          ufpaDate: "August 2022 — August 2029<br>In progress", ciscoTitle: "Systems and Telecommunications Networks",
+          certTitle: "Training & assessments", completed: "Completed",
+          englishTitle: "English Speaking Assessment", englishDesc: "TrueNorth by Rosetta Stone / Emmersion · December 2025",
+          languageTitle: "Languages", languageDesc: "Native Portuguese · English (Professional Working)",
+          contactKicker: "05 / Contact", contactTitle: "Let's talk about technology and opportunities to collaborate.",
+          contactDesc: "If you'd like to learn more about my background, exchange ideas or discuss technology projects and opportunities, feel free to reach out.",
+          emailButton: "Send an email", linkedinButton: "Connect on LinkedIn", whatsappButton: "WhatsApp", githubButton: "View GitHub",
+          footerRole: "Computer Engineering & Technology", footerRights: "All rights reserved."
+        }
+      };
+
+      var languageButton = document.getElementById("langToggle");
+      var menuButton = document.getElementById("menuToggle");
+      var navigation = document.querySelector(".site-nav");
+      var description = document.querySelector('meta[name="description"]');
+
+      function setLanguage(language) {
+        var dictionary = copy[language];
+        document.documentElement.lang = language;
+        document.title = dictionary.pageTitle;
+        if (description) description.setAttribute("content", dictionary.metaDescription);
+        document.querySelectorAll("[data-i18n]").forEach(function (element) {
+          var key = element.getAttribute("data-i18n");
+          if (dictionary[key] !== undefined) {
+            if (key === "ufpaDate") element.innerHTML = dictionary[key];
+            else element.textContent = dictionary[key];
+          }
+        });
+        languageButton.textContent = language === "pt" ? "EN" : "PT";
+        languageButton.dataset.target = language === "pt" ? "en" : "pt";
+        languageButton.setAttribute("aria-label", language === "pt" ? "Switch to English" : "Mudar para português");
+      }
+
+      languageButton.addEventListener("click", function () {
+        setLanguage(languageButton.dataset.target);
+      });
+
+      menuButton.addEventListener("click", function () {
+        var isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
+        navigation.classList.toggle("is-open", !isOpen);
+      });
+
+      navigation.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Abrir menu");
+          navigation.classList.remove("is-open");
+        });
+      });
+
+      var revealItems = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        revealItems.forEach(function (item) { item.classList.add("is-visible"); });
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach(function (item) { observer.observe(item); });
+      }
+
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+      setLanguage("pt");
+    })();
+  </script>
+  <!-- Optimizer - Footer Javascripts -->
+</body>
+</html>
